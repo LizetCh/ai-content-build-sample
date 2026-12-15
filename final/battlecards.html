@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competitor cards for the Calendly sales team</title>
+<style>
+  /* Calendly palette (mobbin.com/colors/brand/calendly): Blue Ribbon #006BFF, Congress Blue #004796, Bright Turquoise #0AE8F0, White. Neutrals added for text and surfaces. */
+  :root {
+    --blue: #006BFF; --navy: #004796; --turq: #0AE8F0; --white: #FFFFFF;
+    --page: #F4F6FA; --surface: #EAF2FF; --surface-line: #C9DCFF; --track: #E6EAF1; --ink: #0F1B2D; --soft: #5C6675; --rule: #E2E6ED;
+    --rival: #C7CDD8; --warn: #C2261D;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px 40px; }
+  header .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); font-weight: 700; }
+  header h1 { font-size: 30px; line-height: 1.15; margin: 6px 0 4px; letter-spacing: -.02em; font-weight: 700; color: var(--ink); }
+  header p { margin: 0; color: var(--soft); font-size: 14px; }
+  [role=tablist] { display: flex; gap: 4px; margin: 20px 0 14px; border-bottom: 1px solid var(--rule); }
+  [role=tab] { border: 0; background: transparent; font: inherit; font-weight: 600; font-size: 15px; color: var(--soft);
+    padding: 8px 14px 10px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  [role=tab][aria-selected=true] { color: var(--navy); border-bottom-color: var(--blue); }
+  .panel { background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: 24px 24px 20px; }
+  h3 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin: 26px 0 10px; color: var(--navy); }
+  h3 small { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--soft); font-size: 13px; margin-left: 6px; }
+  .tag { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+  .card-head h2 { margin: 0; font-size: 26px; letter-spacing: -.02em; color: var(--ink); }
+  .meta { margin: 2px 0 14px; font-size: 13px; color: var(--soft); }
+  .strategy { margin: 0 0 16px; font-size: 18px; font-weight: 700; color: var(--navy); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 0 0 22px; }
+  .tile { background: var(--surface); border: 1px solid var(--surface-line); border-radius: 12px; padding: 12px 14px; }
+  .tile .vals { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .tile .v-us { font-size: 30px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; line-height: 1.1; }
+  .tile .vs { font-size: 13px; color: var(--soft); }
+  .tile .v-them { font-size: 18px; font-weight: 700; color: var(--soft); }
+  .tile.small .v-us { font-size: 17px; } .tile.small .v-them { font-size: 15px; }
+  .tile .label { margin-top: 4px; font-size: 12.5px; color: var(--ink); }
+  .tile .label span { color: var(--soft); }
+  .letgo { margin: 0; padding: 10px 14px; border-left: 3px solid var(--rival); background: var(--page); border-radius: 0 8px 8px 0; }
+  .convo { display: flex; flex-direction: column; gap: 16px; }
+  .them-b { font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+  .us-b { position: relative; background: var(--surface); border: 1px solid var(--surface-line); border-radius: 10px; padding: 14px 16px 40px; }
+  .us-b p { margin: 0; font-size: 16px; }
+  .copy { position: absolute; right: 12px; bottom: 10px; font: inherit; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--surface-line); background: var(--white); color: var(--navy); border-radius: 6px; padding: 2px 10px; cursor: pointer; }
+  .copy:hover { border-color: var(--blue); color: var(--blue); }
+  details { border-top: 1px solid var(--rule); }
+  details:last-child { border-bottom: 1px solid var(--rule); }
+  summary { list-style: none; cursor: pointer; padding: 12px 28px 12px 0; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 4px; top: 8px; font-size: 20px; color: var(--blue); }
+  details[open] summary::after { content: "–"; }
+  .q { font-weight: 600; font-size: 16px; }
+  .say { position: relative; background: var(--surface); border: 1px solid var(--surface-line); border-radius: 8px; padding: 10px 14px 36px; margin: 0 0 6px; }
+  .say p { margin: 0; }
+  .ask { margin: 0 0 6px; padding: 8px 14px; border: 1px dashed var(--surface-line); border-radius: 8px; }
+  .ask p { margin: 0; font-weight: 600; }
+  .say .tag, .ask .tag { font-size: 10px; margin-bottom: 2px; }
+  .proof { margin: 0 0 12px; font-size: 12px; color: var(--soft); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .mines { margin: 0; padding: 0; list-style: none; counter-reset: m; }
+  .mines li { counter-increment: m; position: relative; padding: 0 0 12px 32px; }
+  .mines .mq { margin: 0 0 4px; font-weight: 600; }
+  .mines .mr { margin: 0; padding: 8px 12px; background: var(--surface); border: 1px solid var(--surface-line); border-radius: 8px; }
+  .mines .mr span { color: var(--navy); font-weight: 700; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 24px; }
+  .mines li::before { content: counter(m); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%;
+    border: 2px solid var(--blue); color: var(--blue); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+  .stat { margin-bottom: 14px; }
+  .stat .label { font-size: 13px; color: var(--soft); margin-bottom: 4px; }
+  .bar, .pair { display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 3px; }
+  .pair { grid-template-columns: 76px 1fr; }
+  .who { color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .track { height: 8px; background: var(--track); border-radius: 99px; overflow: hidden; }
+  .track i { display: block; height: 100%; border-radius: 99px; min-width: 3px; }
+  .track i.us { background: var(--blue); } .track i.them { background: var(--rival); }
+  .dont { margin: 0; padding: 0; list-style: none; }
+  .dont li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; padding: 5px 0; }
+  .dont li::before { content: "✕"; color: var(--warn); font-weight: 700; }
+  .dont s { color: var(--warn); text-decoration: none; font-weight: 600; }
+  footer { margin-top: 18px; font-size: 12px; color: var(--soft); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .print-only { display: none; }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+  @media print {
+    @page { size: Letter; margin: 0.45in; }
+    body { background: #fff; font-size: 12.5px; }
+    .wrap { max-width: none; padding: 0; }
+    [role=tablist], .copy, summary::after { display: none; }
+    .panel { display: block !important; break-after: page; border: 0; padding: 0; }
+    .panel:last-of-type { break-after: auto; }
+    header { display: none; }
+    h3 { margin: 14px 0 6px; }
+    .us-b, .say { padding-bottom: 10px; }
+    footer { position: fixed; bottom: 0; left: 0; right: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Competitor cards for the Calendly sales team</div>
+    <h1>What to say when a rival comes up</h1>
+    <p>Pick the competitor, say the line, ask the questions. Built to sit next to your call.</p>
+  </header>
+  <div role="tablist" aria-label="Competitors">
+<button role="tab" id="t0" aria-controls="p0" aria-selected="true">Cal.com</button>
+<button role="tab" id="t1" aria-controls="p1" aria-selected="false">Koalendar</button>
+<button role="tab" id="t2" aria-controls="p2" aria-selected="false">TidyCal</button>
+  </div>
+
+<section class="panel" id="p0" role="tabpanel" aria-labelledby="t0">
+  <div class="card-head">
+    <h2>Calendly vs. Cal.com</h2>
+    <p class="meta">Updated Dec 15, 2026 by Lizet Lopez</p>
+    <p class="strategy"><span class="tag">Strategy</span>Compare team plan to team plan.</p>
+  </div>
+  <div class="tiles"><div class="tile big"><div class="vals"><span class="v-us">50M+</span><span class="vs">vs.</span><span class="v-them">1M+</span></div><div class="label">People using it<br><span>Calendly vs. Cal.com</span></div></div>
+<div class="tile big"><div class="vals"><span class="v-us">$16</span><span class="vs">vs.</span><span class="v-them">$12</span></div><div class="label">Team plan, per seat per month (billed yearly)<br><span>Calendly vs. Cal.com</span></div></div></div>
+  <div class="convo">
+    <div class="them-b"><span class="tag">You'll hear</span>“Cal.com does the same thing, and it's free.”</div>
+    <div class="us-b"><span class="tag">Say this in 20 seconds</span><p>Cal.com is a solid tool, and their free plan is generous for one person. Once a team shares meetings, both are paid plans. Calendly has over 50 million people on it. When you send a booking link to a new customer, does it matter if they've used it before?</p><button class="copy" type="button">Copy</button></div>
+  </div>
+  <h3>Objections <small>tap to open</small></h3>
+  <div class="objections"><details open><summary><span class="q">“Cal.com is free.”</span></summary><div class="say"><span class="tag">Say</span><p>For one person, yes. Their free plan covers one user. Round-robin and routing forms are on Teams, at $12 a user a month yearly. Team to team, it's $12 vs. our $16.</p><button class="copy" type="button">Copy</button></div><div class="ask"><span class="tag">Then ask</span><p>Beyond price, what has to work for your team: routing, your CRM, or the booking experience for your customers?</p></div><p class="proof">Source: Cal.com pricing page, Dec 15, 2026.</p></details>
+<details><summary><span class="q">“They sync with Salesforce and HubSpot for free.”</span></summary><div class="say"><span class="tag">Say</span><p>That's true, and it's a real plus. On both tools, routing meetings to the right rep is part of the team plans.</p><button class="copy" type="button">Copy</button></div><div class="ask"><span class="tag">Then ask</span><p>Who on your team needs that data, and how should each meeting reach the right rep?</p></div><p class="proof">Source: Cal.com pricing page, Dec 15, 2026.</p></details>
+<details><summary><span class="q">“Cal.com has AI notes too.”</span></summary><div class="say"><span class="tag">Say</span><p>It does. Cal.com Notes is on their paid plans, and it works with Zoom, Google Meet, Teams and Cal Video calls.</p><button class="copy" type="button">Copy</button></div><div class="ask"><span class="tag">Then ask</span><p>What do you need after the meeting: just notes, or follow-up emails and action items too?</p></div><p class="proof">Source: cal.com/notes, Dec 15, 2026.</p></details>
+<details><summary><span class="q">“Isn't Cal.com open source?”</span></summary><div class="say"><span class="tag">Say</span><p>Their GitHub link now opens Cal.diy, a fork with the enterprise code removed. That repo tells business buyers to use Cal.com.</p><button class="copy" type="button">Copy</button></div><div class="ask"><span class="tag">Then ask</span><p>Is self-hosting something your team needs, or is it more about cost?</p></div><p class="proof">Source: github.com/calcom/cal.com, Dec 15, 2026.</p></details></div>
+  <h3>Questions to ask <small>sales term: landmines</small></h3>
+  <ol class="mines"><li><p class="mq">Will more than one person take these meetings?</p><p class="mr"><span>If yes:</span> Then you'd be on Cal.com Teams too, at $12 a user a month. Let's compare team plan to team plan.</p></li>
+<li><p class="mq">Do the people you book with already use Calendly?</p><p class="mr"><span>If yes:</span> Then they've booked through Calendly before, and they never need an account to book with you.</p></li></ol>
+  
+  <h3>Don't say</h3>
+  <ul class="dont"><li><s>“They don't have AI.”</s> <span>They do.</span></li>
+<li><s>“Cal.com isn't open source anymore.”</s> <span>Instead: their GitHub link now opens Cal.diy, a fork with the enterprise code removed.</span></li>
+<li><span>If a prospect quotes 20 million: Calendly's newsroom says "20 million users"; our About page says "50M+ people using Calendly".</span></li>
+<li><span>Anything about security, SOC 2 or HIPAA. Hand off to your security team.</span></li></ul>
+</section>
+
+<section class="panel" id="p1" role="tabpanel" aria-labelledby="t1" hidden>
+  <div class="card-head">
+    <h2>Calendly vs. Koalendar</h2>
+    <p class="meta">Updated Dec 15, 2026 by Lizet Lopez</p>
+    <p class="strategy"><span class="tag">Strategy</span>Qualify first: one person or a team?</p>
+  </div>
+  <div class="tiles"><div class="tile big"><div class="vals"><span class="v-us">50M+</span><span class="vs">vs.</span><span class="v-them">not published</span></div><div class="label">People using it<br><span>Calendly vs. Koalendar</span></div></div>
+<div class="tile big"><div class="vals"><span class="v-us">$10</span><span class="vs">vs.</span><span class="v-them">$6.99</span></div><div class="label">Entry paid plan, per seat per month (billed yearly)<br><span>Calendly vs. Koalendar</span></div></div>
+<div class="tile small"><div class="vals"><span class="v-us">Plus plans, from $18</span><span class="vs">vs.</span><span class="v-them">not found on their pages</span></div><div class="label">AI meeting recaps<br><span>Calendly vs. Koalendar</span></div></div></div>
+  <div class="convo">
+    <div class="them-b"><span class="tag">You'll hear</span>“Koalendar does the same thing for less.”</div>
+    <div class="us-b"><span class="tag">Say this in 20 seconds</span><p>Koalendar is a good, cheaper option, especially for one person. Is this for you alone, or for a team? Calendly has over 50 million people on it, and on our Plus plans, AI writes your meeting recaps.</p><button class="copy" type="button">Copy</button></div>
+  </div>
+  <h3>Objections <small>tap to open</small></h3>
+  <div class="objections"><details open><summary><span class="q">“Koalendar is cheaper.”</span></summary><div class="say"><span class="tag">Say</span><p>It is. Koalendar Pro is $6.99 a seat a month yearly, and our Standard is $10.</p><button class="copy" type="button">Copy</button></div><div class="ask"><span class="tag">Then ask</span><p>What do you need beyond booking: reminders, a shared team calendar, or AI meeting recaps?</p></div><p class="proof">Source: Koalendar and Calendly pricing pages, Dec 15, 2026.</p></details>
+<details><summary><span class="q">“Their free plan has unlimited booking pages.”</span></summary><div class="say"><span class="tag">Say</span><p>It does. Both free plans are one-to-one meetings only. Koalendar's pricing page doesn't list email reminders or multiple durations on Free.</p><button class="copy" type="button">Copy</button></div><div class="ask"><span class="tag">Then ask</span><p>Do you send reminders to people before your meetings today?</p></div><p class="proof">Source: Koalendar pricing page, Dec 15, 2026.</p></details>
+<details><summary><span class="q">“Why would I pay more for Calendly?”</span></summary><div class="say"><span class="tag">Say</span><p>If your team wants meeting recaps written for you, Notetaker does that. It comes with our Plus plans, from $18 a seat a month yearly.</p><button class="copy" type="button">Copy</button></div><div class="ask"><span class="tag">Then ask</span><p>How does your team write up meetings today?</p></div><p class="proof">Source: Calendly pricing page and newsroom, Dec 15, 2026.</p></details></div>
+  <h3>Questions to ask <small>sales term: landmines</small></h3>
+  <ol class="mines"><li><p class="mq">Do you need reminders sent to your invitees?</p><p class="mr"><span>If yes:</span> Koalendar's free plan doesn't include email reminders.</p></li>
+<li><p class="mq">Is this for you alone, or a team that shares meetings?</p><p class="mr"><span>If a team:</span> Round-robin is on Koalendar's Premium and Business plans, and on Calendly Teams at $16 a seat. Let's compare team plans.</p></li>
+<li><p class="mq">How much time does your team spend writing up meetings?</p><p class="mr"><span>If a lot:</span> Notetaker writes the recap for you. It's on our Plus plans, from $18 a seat a month.</p></li></ol>
+  <h3>When to let it go</h3><p class="letgo">A solo buyer choosing on price alone: Koalendar Pro is $6.99 a seat a month, our Standard is $10. Thank them and leave the door open.</p>
+  <h3>Don't say</h3>
+  <ul class="dont"><li><s>“Koalendar has no AI.”</s> <span>Say "I haven't seen it on their site."</span></li>
+<li><span>Don't pitch AI without the price: it needs a Plus plan.</span></li>
+<li><span>Don't lead with Callie: it's in beta.</span></li>
+<li><span>If a prospect quotes 20 million: Calendly's newsroom says "20 million users"; our About page says "50M+ people using Calendly".</span></li>
+<li><span>Anything about security. Hand off to your security team.</span></li></ul>
+</section>
+
+<section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+  <div class="card-head">
+    <h2>Calendly vs. TidyCal</h2>
+    <p class="meta">Updated Dec 15, 2026 by Lizet Lopez</p>
+    <p class="strategy"><span class="tag">Strategy</span>Don't fight the price. Find the team need.</p>
+  </div>
+  <div class="tiles"><div class="tile big"><div class="vals"><span class="v-us">50M+</span><span class="vs">vs.</span><span class="v-them">not published</span></div><div class="label">People using it<br><span>Calendly vs. TidyCal</span></div></div>
+<div class="tile small"><div class="vals"><span class="v-us">per seat, per month</span><span class="vs">vs.</span><span class="v-them">one-time $29 or $79, or Pro $99/yr</span></div><div class="label">Price model<br><span>Calendly vs. TidyCal</span></div></div></div>
+  <div class="convo">
+    <div class="them-b"><span class="tag">You'll hear</span>“TidyCal is a one-time payment. Why pay every month?”</div>
+    <div class="us-b"><span class="tag">Say this in 20 seconds</span><p>TidyCal's pay-once deal is great value, no argument there. What will you run on it: just your own calendar, or a team where new leads need to reach the right rep?</p><button class="copy" type="button">Copy</button></div>
+  </div>
+  <h3>Objections <small>tap to open</small></h3>
+  <div class="objections"><details open><summary><span class="q">“It's a one-time payment.”</span></summary><div class="say"><span class="tag">Say</span><p>That's true: $29 or $79 once, vs. Calendly from $10 a seat a month, billed yearly.</p><button class="copy" type="button">Copy</button></div><div class="ask"><span class="tag">Then ask</span><p>How many people will book meetings, and how do new leads reach the right rep?</p></div><p class="proof">Source: TidyCal and Calendly pricing pages, Dec 15, 2026.</p></details>
+<details><summary><span class="q">“TidyCal connects to Claude and ChatGPT.”</span></summary><div class="say"><span class="tag">Say</span><p>It does, on every plan, including Free. Calendly also connects to AI assistants through its MCP server.</p><button class="copy" type="button">Copy</button></div><div class="ask"><span class="tag">Then ask</span><p>Which AI assistant does your team use today?</p></div><p class="proof">Source: TidyCal help: Pro features and benefits; Calendly MCP blog, Dec 15, 2026.</p></details>
+<details><summary><span class="q">“TidyCal has round-robin too.”</span></summary><div class="say"><span class="tag">Say</span><p>Yes, on Pro at $99 a year and on Agency Lifetime. Agency Lifetime bought since September 1 is capped at 4 team members.</p><button class="copy" type="button">Copy</button></div><div class="ask"><span class="tag">Then ask</span><p>How do new leads reach the right rep today?</p></div><p class="proof">Source: TidyCal and Calendly pricing pages, Dec 15, 2026.</p></details></div>
+  <h3>Questions to ask <small>sales term: landmines</small></h3>
+  <ol class="mines"><li><p class="mq">How do new leads get to the right rep today?</p><p class="mr"><span>If they need routing:</span> Calendly Teams includes lead routing forms, so each meeting lands with the right person.</p></li>
+<li><p class="mq">Do the people you book with already use Calendly?</p><p class="mr"><span>If yes:</span> Then they've booked through Calendly before, and they never need an account to book with you.</p></li>
+<li><p class="mq">How many people will be on your team a year from now?</p><p class="mr"><span>If more than 4:</span> Agency Lifetime bought since September 1 is capped at 4 team members.</p></li></ol>
+  
+  <h3>Don't say</h3>
+  <ul class="dont"><li><s>“Lifetime deals don't last.”</s> <span>We have no evidence of that.</span></li>
+<li><s>“TidyCal has no AI.”</s> <span>It has AI writing help and an AI assistant connection.</span></li>
+<li><span>Don't pitch Callie against TidyCal's assistant: it's in beta.</span></li>
+<li><span>If a prospect quotes 20 million: Calendly's newsroom says "20 million users"; our About page says "50M+ people using Calendly".</span></li>
+<li><span>Anything about security. Hand off to your security team.</span></li></ul>
+</section>
+  <footer>
+    <span>Prices and features as of Dec 15, 2026. Sources: research/sources.md.</span>
+    <span>Portfolio sample by Lizet Lopez. Not affiliated with Calendly.</span>
+  </footer>
+</div>
+<script>
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on);
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+  }));
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+    const text = b.parentElement.querySelector('p').innerText;
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch (e) { b.textContent = 'Select text to copy'; }
+    setTimeout(() => b.textContent = 'Copy', 1500);
+  }));
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('.panel').forEach(p => p.hidden = false);
+    document.querySelectorAll('details').forEach(d => d.open = true);
+  });
+</script>
+</body>
+</html>

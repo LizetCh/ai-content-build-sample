@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Battlecard: Calendly vs. TidyCal</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  :root {
+    --ink: #13203b; --muted: #5b6478; --line: #e3e6ee; --paper: #ffffff;
+    --accent: #1b5cff; --us: #0d7a55; --us-bg: #eef8f3; --them: #a8540a; --them-bg: #fdf4ea;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eef0f5; color: var(--ink);
+    font: 12.5px/1.45 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  .card { width: 8.5in; min-height: 11in; margin: 0 auto; background: var(--paper);
+    padding: 0.45in 0.55in 0.35in; display: flex; flex-direction: column; gap: 12px; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 14px; }
+  .eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  h1 { font-size: 32px; line-height: 1.1; margin: 6px 0 0; letter-spacing: -.02em; }
+  h1 span { color: var(--muted); font-weight: 400; }
+  h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; color: var(--muted); }
+  .when { border-left: 4px solid var(--accent); padding: 4px 0 4px 14px; font-size: 16px; }
+  .when p { margin: 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { border-radius: 10px; padding: 12px 15px; }
+  .pitch { border: 1px solid var(--line); }
+  .us { background: var(--us-bg); } .us h2 { color: var(--us); }
+  .them { background: var(--them-bg); } .them h2 { color: var(--them); }
+  .box p, .box li { margin: 0 0 5px; }
+  ul, ol { margin: 0; padding-left: 18px; }
+  strong { font-weight: 650; }
+  code { font: inherit; }
+  .answer { background: var(--ink); color: #fff; border-radius: 10px; padding: 16px 18px; }
+  .answer h2 { color: #aab3c7; }
+  .answer blockquote { margin: 0; font-size: 17px; line-height: 1.4; }
+  .extra { font-size: 12px; color: var(--muted); }
+  .extra p { margin: 0; }
+  footer { margin-top: auto; border-top: 1px solid var(--line); padding-top: 10px;
+    font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
+  @media print { body { background: #fff; } .card { margin: 0; } }
+</style>
+</head>
+<body>
+<main class="card">
+  <header>
+    <div class="eyebrow">Competitive battlecard · for Calendly sales reps</div>
+    <h1>Calendly <span>vs.</span> TidyCal</h1>
+  </header>
+
+  <section class="when">
+    <h2>When it comes up</h2>
+    <p>The prospect says "TidyCal is a one-time payment. Why pay every month?"</p>
+  </section>
+
+  <section class="box pitch">
+    <h2>Their pitch</h2>
+    <ul><li>Pay once: Individual Lifetime is $29 and Agency Lifetime is $79, one time, sold through AppSumo.</li><li>A free plan, "Forever free", and a Pro plan at $99 a year ($8.25 a month) or $12 monthly.</li></ul>
+  </section>
+
+  <div class="grid">
+    <section class="box us">
+      <h2>Where we're different</h2>
+      <p><strong>People they book with already know Calendly.</strong> Invitees don't need a seat or an account, and Calendly reports "over 50 million people across 240+ countries." So there's a good chance their customers have booked through it before.</p>
+    </section>
+    <section class="box them">
+      <h2>Where they win</h2>
+      <p>The prospect can check this on TidyCal's pricing page.</p>
+<ul><li><strong>Total cost.</strong> $29 or $79 once, vs. Calendly from $10 per seat per month.</li><li><strong>Round-robin on a lifetime deal.</strong> Agency Lifetime ($79) includes round-robin and a team page.</li><li><strong>AI connection on every plan.</strong> TidyCal lets Claude, ChatGPT or Grok read the schedule and, with permission, book and cancel meetings. It can book free booking types only and can't reschedule. On all plans, including Free.</li><li><strong>AI writing help.</strong> Paid plans can write booking descriptions and suggest pre-meeting questions with AI.</li></ul>
+    </section>
+  </div>
+
+  <section class="box pitch">
+    <h2>Ask the prospect</h2>
+    <ol><li>Who do you book meetings with, and do they already use Calendly?</li><li>How many people will schedule, and do you need round-robin or lead routing?</li></ol>
+  </section>
+
+  <section class="answer">
+    <h2>One-line answer</h2>
+    <blockquote>“TidyCal is cheaper over time. If you want a booking page your customers already know, that's Calendly.”</blockquote>
+  </section>
+
+  <section class="extra"><p><strong>Security questions:</strong> hand off to your security team.</p></section>
+
+  <footer>
+    <span>Prices and features as of Dec 15, 2026. Every claim is sourced in research/sources.md.</span>
+    <span>Portfolio sample by Lizet Lopez. Not affiliated with Calendly.</span>
+  </footer>
+</main>
+</body>
+</html>
