@@ -6,7 +6,7 @@
 
 Calendly is a pretend customer; the research is real. Portfolio sample by Lizet Lopez, not affiliated with Calendly.
 
-**See the result:** [`final/battlecards.pdf`](final/battlecards.pdf) (previews on GitHub) or download [`final/battlecards.html`](final/battlecards.html) and open it in a browser for the interactive version (tabs, objections that open, copy buttons).
+**See it live:** [lizetch.github.io/ai-content-build-sample/final/battlecards.html](https://lizetch.github.io/ai-content-build-sample/final/battlecards.html) (interactive: tabs, objections that open, copy buttons). Printable version: [`final/battlecards.pdf`](final/battlecards.pdf).
 
 ![The Cal.com card: strategy, stats, what you'll hear and what to say](docs/images/hero.png)
 
