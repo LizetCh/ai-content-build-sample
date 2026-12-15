@@ -77,11 +77,11 @@
   .track i { display: block; height: 100%; border-radius: 99px; min-width: 3px; }
   .track i.us { background: var(--blue); } .track i.them { background: var(--rival); }
   .dont { margin: 0; padding: 0; list-style: none; }
-  .dont li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; padding: 5px 0; }
-  .dont li::before { content: "✕"; color: var(--warn); font-weight: 700; }
+  .dont li { position: relative; padding: 5px 0 5px 22px; }
+  .dont li::before { content: "✕"; color: var(--warn); font-weight: 700; position: absolute; left: 0; top: 5px; }
   .dont s { color: var(--warn); text-decoration: none; font-weight: 600; }
   footer { margin-top: 18px; font-size: 12px; color: var(--soft); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .print-only { display: none; }
+  .print-only, .print-foot { display: none; }
   @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
   @media print {
     @page { size: Letter; margin: 0.45in; }
@@ -93,7 +93,11 @@
     header { display: none; }
     h3 { margin: 14px 0 6px; }
     .us-b, .say { padding-bottom: 10px; }
-    footer { position: fixed; bottom: 0; left: 0; right: 0; }
+    footer { display: none; }
+    .print-foot { display: block; margin-top: 16px; font-size: 10.5px; color: var(--soft); border-top: 1px solid var(--rule); padding-top: 8px; }
+    h3 small { display: none; }
+    details, .tile, .mines li, .us-b, .dont li, .letgo { break-inside: avoid; }
+    h3 { break-after: avoid; }
   }
 </style>
 </head>
@@ -136,6 +140,7 @@
 <li><s>“Cal.com isn't open source anymore.”</s> <span>Instead: their GitHub link now opens Cal.diy, a fork with the enterprise code removed.</span></li>
 <li><span>If a prospect quotes 20 million: Calendly's newsroom says "20 million users"; our About page says "50M+ people using Calendly".</span></li>
 <li><span>Anything about security, SOC 2 or HIPAA. Hand off to your security team.</span></li></ul>
+  <p class="print-foot">Prices and features as of Dec 15, 2026. Sources: research/sources.md. Portfolio sample by Lizet Lopez. Not affiliated with Calendly.</p>
 </section>
 
 <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1" hidden>
@@ -166,6 +171,7 @@
 <li><span>Don't lead with Callie: it's in beta.</span></li>
 <li><span>If a prospect quotes 20 million: Calendly's newsroom says "20 million users"; our About page says "50M+ people using Calendly".</span></li>
 <li><span>Anything about security. Hand off to your security team.</span></li></ul>
+  <p class="print-foot">Prices and features as of Dec 15, 2026. Sources: research/sources.md. Portfolio sample by Lizet Lopez. Not affiliated with Calendly.</p>
 </section>
 
 <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
@@ -195,6 +201,7 @@
 <li><span>Don't pitch Callie against TidyCal's assistant: it's in beta.</span></li>
 <li><span>If a prospect quotes 20 million: Calendly's newsroom says "20 million users"; our About page says "50M+ people using Calendly".</span></li>
 <li><span>Anything about security. Hand off to your security team.</span></li></ul>
+  <p class="print-foot">Prices and features as of Dec 15, 2026. Sources: research/sources.md. Portfolio sample by Lizet Lopez. Not affiliated with Calendly.</p>
 </section>
   <footer>
     <span>Prices and features as of Dec 15, 2026. Sources: research/sources.md.</span>

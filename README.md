@@ -42,7 +42,14 @@ The template is reusable: a new competitor is one new draft and `python3 scripts
 
 1. **Every claim is sourced.** Each card ends with a "Claims used" table, and every URL is logged in `research/sources.md` with the date read and the exact facts taken. Prices come from screenshots of the competitors' own pricing pages.
 2. **AI review by a separate agent.** It saw only the files, not the conversation that wrote them. First pass: all three cards "fix then ship", 16 must-fix items (unsourced lines, undated prices, my own arithmetic presented as fact). Reviews are in `drafts/v1/`.
-3. **Automatic check, pass/fail.** `scripts/check_cards.py` runs ten checks per card: numbers traced to research, sources logged, proof on every objection, each talk track sayable in about 20 seconds, every question to ask has a follow-up, nothing sends the rep off to check a fact mid-call, no coaching mixed into the lines a rep reads aloud, no hedge words that signal an inference, brand voice, no banned phrases. Current result: 3/3 cards pass, 10/10 checks each ([`drafts/quality-report.md`](drafts/quality-report.md)). On its first run it caught two real issues: a user count written in a form the research didn't support, and a "has no..." claim that went further than the source.
+3. **Automatic check, pass/fail.** `scripts/check_cards.py` runs ten checks per card: numbers traced to research, sources logged, proof on every objection, each talk track sayable in about 20 seconds, every question to ask has a follow-up, nothing sends the rep off to check a fact mid-call, no coaching mixed into the lines a rep reads aloud, no hedge words that signal an inference, brand voice, and an anti-slop list of banned phrases. Current result: 3/3 cards pass, 10/10 checks each ([`drafts/quality-report.md`](drafts/quality-report.md)). On its first run it caught two real issues: a user count written in a form the research didn't support, and a "has no..." claim that went further than the source.
+
+4. **Live fact-check by a separate agent.** It checked every factual line against the companies' live pages and found 5 problems the sources had missed or that had changed since: Cal.com Notes no longer needs Cal Video or a waitlist, Koalendar has a Business plan with round-robin, TidyCal's Agency Lifetime is capped at 4 team members for new buyers, a price shown without "billed yearly", and a "can't reschedule" point that applied to Calendly too. All fixed.
+5. **Brand voice.** The brief asks for plain, short and friendly, in Calendly's own words. The script measures it: average sentence length (max 18 words; the cards average 10 to 11), reading grade (max 8; the cards score 4 to 5), and Calendly's terms over generic ones ("invitees", not "attendees"; "event types", not "meeting types"; "seats"). It's a proxy for voice, not proof: the final read is still mine.
+
+## How this would live in Spekit
+
+Spekit's Sidekick sits in the rep's browser and Slack. These cards are built for that: the quick dismiss is short enough to show as an in-app card when a competitor's name comes up in a deal, with the full card one click away, and the "Then ask" lines work as in-flow coaching during a call. Because every claim carries a source and a date, the cards can be re-checked on a schedule and flagged when a competitor's pricing changes. More detail, including the full hub structure and how I'd adapt this for a healthcare, fintech or nonprofit customer: [`docs/hub-structure.md`](docs/hub-structure.md).
 
 ## What I decided vs. what the AI did
 
@@ -70,9 +77,18 @@ python3 scripts/check_cards.py    # quality check, writes drafts/quality-report.
 python3 scripts/render_cards.py   # builds final/battlecards.html
 ```
 
-## Next
+## Automated today, manual today, in six months
 
-- Build a new competitor card live (for example Microsoft Bookings) to show the time from research to a card that passes every check.
+| | Today |
+|---|---|
+| **Automated** | Research with screenshots and a sources log (`customer-research` skill); drafting from the plan (`content-draft`); AI review in a fresh session (`quality-review`); 10 automatic checks including brand voice (`check_cards.py`); rendering the page and PDF (`render_cards.py`) |
+| **Manual, on purpose** | The brief, the content plan and the final design: the judgment calls. Every one is logged in `docs/human-decisions.md` |
+| **Manual, for now** | Starting each stage by hand; the live fact-check is run on request |
 
-- Chain the stages with a runner that pauses at each "me" stage.
-- Adapt the template per customer type: a regulated customer (healthcare, fintech) would need compliance wording the SaaS version leaves out.
+**In six months:**
+- One runner that chains the AI stages and stops at each human stage for approval.
+- A scheduled re-check of every source URL that flags a card when a competitor's page changes.
+- A template per customer type (see the adaptation table in [`docs/hub-structure.md`](docs/hub-structure.md)), chosen from the brief's "Customer type".
+- A new competitor card built start to finish and timed, to measure the cost of one more card.
+
+How the cards would sit inside a full Calendly hub, and what Sidekick would show in the flow of work: [`docs/hub-structure.md`](docs/hub-structure.md).

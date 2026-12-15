@@ -130,6 +130,7 @@ def panel(card, i):
   {letgo}
   <h3>Don't say</h3>
   <ul class="dont">{dont(s.get("Don't say", []))}</ul>
+  <p class="print-foot">Prices and features as of Dec 15, 2026. Sources: research/sources.md. Portfolio sample by Lizet Lopez. Not affiliated with Calendly.</p>
 </section>'''
 
 if __name__ == "__main__":
